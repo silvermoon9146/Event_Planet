@@ -47,7 +47,7 @@ INSTALLED_APPS = [
     'accounts',
     'django_extensions',
     'auditlog',
-    'django-celery-beat'
+    # 'django-celery-beat'
 ]
 
 MIDDLEWARE = [
