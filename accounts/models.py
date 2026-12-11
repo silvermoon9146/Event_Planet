@@ -1,9 +1,12 @@
 from django.db import models
+from django.utils import timezone
 from django.contrib.auth.models import (
     AbstractBaseUser,
     BaseUserManager,
     PermissionsMixin,
 )
+import random
+
 
 class CustomUserManager(BaseUserManager):
     def _create_user(self, phone, password, **extra_fields):
@@ -67,3 +70,20 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     def __str__(self):
         return f"{self.username} ({self.phone} {self.first_name} {self.last_name})"
+
+
+class PasswordResetOTP(models.Model):
+    phone = models.CharField(max_length=11)
+    otp_code = models.CharField(max_length=6)
+    created_at = models.DateTimeField(auto_now_add=True)
+    is_used = models.BooleanField(default=False)
+
+    def generate_otp(self):
+        self.otp_code = str(random.randint(100000, 999999))
+        self.created_at = timezone.now()
+        self.is_used = False
+        self.save()
+        return self.otp_code
+
+    
+

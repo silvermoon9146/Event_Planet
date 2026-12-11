@@ -52,3 +52,11 @@ class LoginSerializer(TokenObtainPairSerializer):
             "role": user.role,
         }
         return data
+
+class RequestPasswordResetSerializer(serializers.Serializer):
+    phone = serializers.CharField(max_length=11)
+
+class VerifyOTPAndResetPasswordSerializer(serializers.Serializer):
+    phone = serializers.CharField(max_length=11)
+    otp_code = serializers.CharField(max_length=6)
+    new_password = serializers.CharField(max_length=8)
