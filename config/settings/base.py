@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'drf_spectacular',
     'accounts',
+    'profiles',
     'django_extensions',
     'auditlog',
     # 'django-celery-beat'

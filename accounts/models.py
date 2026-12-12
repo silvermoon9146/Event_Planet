@@ -50,7 +50,7 @@ class User(AbstractBaseUser, PermissionsMixin):
         PARTICIPANT = "participant", "Participant"
         ORGANIZER = "organizer", "Organizer"
 
-    phone = models.CharField(max_length=20, unique=True)
+    phone = models.CharField(max_length=11, unique=True)
     username = models.CharField(max_length=150, unique=True)
     first_name = models.CharField(max_length=30,)
     last_name = models.CharField(max_length=30,)
@@ -70,6 +70,10 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     def __str__(self):
         return f"{self.username} ({self.phone} {self.first_name} {self.last_name})"
+
+    @property
+    def full_name(self):
+        return f"{self.first_name} {self.last_name}".strip()
 
 
 class PasswordResetOTP(models.Model):
